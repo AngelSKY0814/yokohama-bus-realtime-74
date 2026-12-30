@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>横浜市営バス リアルタイム表示</title>
+<title>横浜市営バス バスロケーション74/title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#f5f5f5;font-family:"Yu Gothic","Meiryo",sans-serif;position:relative;min-height:2800px;overflow:auto}
@@ -22,7 +22,7 @@ body{background:#f5f5f5;font-family:"Yu Gothic","Meiryo",sans-serif;position:rel
 <body>
 <div class="line"></div>
 <div class="info-panel">
-  <div class="info-title">🚌 82系統</div>
+  <div class="info-title">74系統</div>
   <div class="info-label">現在運行中のバス</div>
   <div class="info-value"><span id="busCount">取得中...</span> 台</div>
   <div class="info-label">最終更新</div>
@@ -36,21 +36,13 @@ body{background:#f5f5f5;font-family:"Yu Gothic","Meiryo",sans-serif;position:rel
    画面に表示する共通停留所
 ---------------------------------------- */
 const stationNames=[
-  "八反橋","菅田町入口","ケアプラザ入口","片倉下町","下耕地",
-  "片倉町駅前","片倉町","日枝橋","神奈川土木事務所前","神大寺",
-  "六角橋西町","神奈川大学入口","六角橋","西神奈川２丁目","東白楽",
-  "神奈川公会堂入口","東神奈川駅西口","二ツ谷町","反町","青木橋",
-  "鶴屋町２丁目","鶴屋町３丁目","横浜駅西口"
+  "↷谷津田原第1住宅入口","↑北八朔駐在所前・谷津田原第２住宅入口↓",
+  "↑保寿院前・谷津田原住宅前↓","↑小山町・青砥中央↓","青砥","中山大橋","中山駅北口"
 ];
 
 const displayTop={
-  "八反橋":100,"菅田町入口":300,"ケアプラザ入口":500,"片倉下町":700,
-  "下耕地":900,"片倉町駅前":1100,"片倉町":1300,"日枝橋":1500,
-  "神奈川土木事務所前":1700,"神大寺":1900,"六角橋西町":2100,
-  "神奈川大学入口":2300,"六角橋":2500,"西神奈川２丁目":2700,
-  "東白楽":2900,"神奈川公会堂入口":3100,"東神奈川駅西口":3300,
-  "二ツ谷町":3500,"反町":3700,"青木橋":3900,"鶴屋町２丁目":4100,
-  "鶴屋町３丁目":4300,"横浜駅西口":4500
+  "↷谷津田原第1住宅入口":100,"↑北八朔駐在所前・谷津田原第２住宅入口↓":300,"↑保寿院前・谷津田原住宅前↓":500,"↑小山町・青砥中央↓":700,
+  "中山大橋":900,"中山駅北口":1100
 };
 
 for(const name of stationNames){
